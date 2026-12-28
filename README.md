@@ -30,7 +30,22 @@ The skills show up under Customize › Skills. Turn on "Code execution and file 
 settings. The chat sandbox may not have ffmpeg or Whisper available, so Claude Code on your own
 machine is the reliable way to render.
 
-### Manual
+### Codex CLI and desktop
+
+```sh
+codex plugin marketplace add artemisln/edit-reel
+codex plugin add edit-reel@artemis-codes
+```
+
+In the desktop app, you can also install **edit-reel** from the **Artemis Codes** source in
+Plugins after adding the marketplace. Start a new session and pick a skill with `/skills` in the
+CLI or by typing `$` in the composer. For example: `$edit-reel "raw.MOV" --lang en`.
+
+Run Codex locally where it can access your footage and the dependencies below. `demo-reel-capture`
+requires macOS for automated screen recording; on other platforms, record the screen yourself and
+use `playback-capture` to assemble the clips.
+
+### Manual (Claude)
 
 ```bash
 git clone https://github.com/artemisln/edit-reel.git
@@ -56,11 +71,12 @@ Skills with extra needs list them at the top of their own `SKILL.md` (for exampl
 | **edit-reel** | Raw talking head to finished 9:16 reel: transcribe, cut silence and retakes, karaoke subtitles, zooms, SFX, image overlays. | `/edit-reel ~/raw.MOV --lang en` |
 | **trim-raw-video** | Very raw footage with retakes, crew chatter and false starts: keeps the clearest take of every line and splices one clean cut. | `/trim-raw-video ~/shoot/*.MOV` |
 | **playback-capture** | Joins screen recordings into one continuous playback video, padded to fit your voiceover, so you can film your screen in a single take. | `/playback-capture ~/recordings/ script.md` |
-| **demo-reel-capture** | Claude drives Chrome with Playwright and records a clean product demo (no extension overlay, no tabs, no Dock), then pairs it with your talking head. | `/demo-reel-capture https://example.com` |
+| **demo-reel-capture** | Drives Chrome with Playwright on macOS and records a clean product demo (no extension overlay, no tabs, no Dock), then pairs it with your talking head. | `/demo-reel-capture https://example.com` |
 | **sponsored-reel** | Edit style for sponsored reels: picture recut without touching the voiceover, pill captions, glowing hook title, measured SFX levels, optional bilingual subtitles. | `/sponsored-reel ~/cut.mp4` |
 | **shot-list** | Turns an approved script or a reference video into a shot list you can film without making a single decision on set. | `/shot-list script.md` |
 
-Installed as a plugin, each command is prefixed: `/edit-reel:trim-raw-video`, and so on.
+In Claude Code, plugin commands are prefixed: `/edit-reel:trim-raw-video`, and so on. In Codex,
+select the corresponding skill with `$` (for example, `$trim-raw-video`) and pass the same inputs.
 
 ### edit-reel options
 
@@ -85,7 +101,7 @@ The generated sounds come from `plugins/edit-reel/skills/edit-reel/scripts/make-
 
 Put logos, screenshots or memes in an `images/` folder next to your video, named after what they
 show (`cursor.png`, `github_copilot.png`). The skill overlays one when you mention it. If you keep
-one asset library for all your videos, tell Claude its path.
+one asset library for all your videos, give the assistant its path.
 
 ## How edit-reel works
 
@@ -99,8 +115,10 @@ line, sentence case.
 ## Repo layout
 
 ```
-.claude-plugin/marketplace.json      makes the repo installable from GitHub
+.agents/plugins/marketplace.json     Codex marketplace
+.claude-plugin/marketplace.json      Claude marketplace
 plugins/edit-reel/
+  plugin.json                        portable manifest for Codex
   .claude-plugin/plugin.json
   skills/
     edit-reel/          SKILL.md, audios/, scripts/make-sfx.py

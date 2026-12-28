@@ -8,7 +8,7 @@ argument-hint: <path-to-video.mp4> [--greek] [--bilingual] [--vo <voiceover.mp3>
 
 You are editing a **paid deliverable for a brand**. The bar is higher than an organic post: the client will review it frame by frame and send timestamped notes. Everything here comes from revisions that got signed off.
 
-**Input**: $ARGUMENTS
+**Input**: A cut or raw video path and any options supplied in the request or invocation.
 
 ---
 
@@ -17,7 +17,7 @@ You are editing a **paid deliverable for a brand**. The bar is higher than an or
 - **ffmpeg** and **ffprobe** on the PATH
 - **Python 3** with `Pillow` (captions), `openai-whisper` (word timestamps) and `numpy` (clip scoring): `pip install pillow openai-whisper numpy`
 - **Fonts**: Manrope Bold (body captions, covers Greek), Inter Display Black and Inter Display Black Italic (hook title), and a serif italic for the hook's tail line (Georgia Italic, or Noto Serif Italic, which also covers Greek). The scripts find them in `<project>/fonts/`, then the usual system and user font folders on macOS, Linux and Windows. Override any of them with `FONT_SUB`, `FONT_HOOK`, `FONT_HOOK_ITALIC` or `FONT_SERIF` set to a file path.
-- **SFX**: the shared pack at `${CLAUDE_SKILL_DIR}/../edit-reel/audios/`, or your own `audios/` folder next to the video (that one wins when present).
+- **SFX**: the shared pack at [`../edit-reel/audios/`](../edit-reel/audios/), relative to this `SKILL.md`, or your own `audios/` folder next to the video (that one wins when present).
 
 ---
 
@@ -32,6 +32,10 @@ Concretely: build a new video-only track, then `-map 0:v -map 1:a` from the orig
 ## Pipeline
 
 All scripts take the project folder (the video's folder) as their first argument and read and write `work/` and `edited/` inside it.
+Copy [`lib/`](lib/) from next to this `SKILL.md` into the project before customizing the scripts.
+Run the examples from the project folder, and use `python` or `py -3` in place of `python3` on Windows.
+For a bilingual edit that needs SFX, copy the shared pack to the project's `audios/` folder if the
+project doesn't already have one, so the copied renderer can find it.
 
 ### 1. Transcribe for timings
 
@@ -46,7 +50,7 @@ Cache to `work/vo.json`. Every downstream timing comes from these word stamps.
 
 ### 2. Recut the picture
 
-`python3 ${CLAUDE_SKILL_DIR}/lib/recut.py <project>`. Lay segments end to end with ffmpeg concat. Each segment is `(source, in, out, optional filter)`.
+`python3 lib/recut.py .`. Lay segments end to end with ffmpeg concat. Each segment is `(source, in, out, optional filter)`.
 
 - Swapping in a reshot clip: trim it to **exactly** the slot duration it replaces.
 - Need a closer view but no reshoot? Digital zoom is fine when the source is 4K and the output is 1080p, because a 1.45x crop of a 2160-wide frame is still above target resolution. Say so rather than pretending it was reshot.
@@ -95,7 +99,7 @@ ffmpeg -i in.mp4 -vf "select='gt(scene,0.30)',metadata=print" -an -f null -
 
 This is where guessing fails. **Measure, never assume.**
 
-Sounds come from `${CLAUDE_SKILL_DIR}/../edit-reel/audios/` (the shared pack) or an `audios/` folder next to the video. The shared pack has `trimmed_whoosh`, `trimmed_cash`, `trimmed_fah`, `trimmed_click`, `trimmed_bubble_pop`, `trimmed_riser` and generated `sfx_pop`, `sfx_swish`, `sfx_thock`, `sfx_thud`, `sfx_subdrop`, `sfx_shimmer`, `sfx_ding`, `sfx_buzzer`, `sfx_fanfare`, `sfx_tick` (all `.mp3`).
+Sounds come from the shared pack or an `audios/` folder next to the video. The shared pack has `trimmed_whoosh`, `trimmed_cash`, `trimmed_fah`, `trimmed_click`, `trimmed_bubble_pop`, `trimmed_riser` and generated `sfx_pop`, `sfx_swish`, `sfx_thock`, `sfx_thud`, `sfx_subdrop`, `sfx_shimmer`, `sfx_ding`, `sfx_buzzer`, `sfx_fanfare`, `sfx_tick` (all `.mp3`).
 
 1. Find where the sound actually starts. Stock clips often have a second of silence first. One clip had its click at 1.02s, so the naive first-half-second trim was pure silence at -91 dB.
    ```
@@ -161,7 +165,7 @@ lib/render_bilingual.py   native-language captions with English underneath, punc
 lib/fonts.py              font lookup (project fonts/, system folders, env overrides)
 ```
 
-Run each as `python3 ${CLAUDE_SKILL_DIR}/lib/<script>.py <project-dir>`. The timings, hook words and segment lists at the top of each file are a worked example; replace them with the values for your video before running. They are working code, not pseudocode.
+From the project folder, run `python3 "lib/<script>.py" .` after replacing the example timings, hook words and segment lists with values for your video. `fonts.py` is imported by the renderers.
 
 ---
 

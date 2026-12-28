@@ -9,7 +9,7 @@ argument-hint: <path-to-script.md | path-to-video.mp4> [product-url]
 You are turning an approved script into something **filmable without thinking**. The creator is holding a
 camera or driving a browser, and every unmade decision in the document becomes a stall or a reshoot.
 
-**Input**: $ARGUMENTS
+**Input**: An approved script or reference video, and optionally a product URL, from the request or invocation.
 
 ---
 
@@ -50,7 +50,7 @@ Every screen beat traces to a VO line. Pull the script's own "on screen" column 
 ### 2. Dry-run the product before committing
 If the script demos a live product, load it first. Sites with bot protection (Cloudflare) block
 scripted browsers. **Find this out before writing a capture plan around it**, not during the shoot.
-If it blocks, switch to "the creator drives, Claude records" and say so at the top of the document.
+If it blocks, have the creator drive the product and record the screen, and say so at the top of the document.
 
 If you could not see the UI, **say so explicitly** and mark button names as coming from reference
 videos rather than the live product. Never invent interface details.
@@ -136,4 +136,4 @@ camera, the line is a lie and the client will send a note. Tell the creator to r
 - The hook has a physical setup, not just "show the result"
 - Any UI you could not verify is marked as unverified
 
-Then hand off to `/demo-reel-capture` for the recording, or `/sponsored-reel` once footage exists.
+Then hand off to `demo-reel-capture` for the recording, or `sponsored-reel` once footage exists.

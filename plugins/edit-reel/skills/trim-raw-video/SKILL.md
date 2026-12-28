@@ -12,8 +12,8 @@ starts, fumbled sentences, "okay okay let's go", jokes, long dead air. Your job 
 to find the *real* message buried in it and splice the best takes into one clean,
 watchable video. This is a pure trim, no effects.
 
-**Input**: `$ARGUMENTS`, one or more raw video files (later files often hold the
-parts the speaker recorded separately, e.g. the ending). Treat them as one project.
+**Input**: One or more raw video paths and any options supplied in the request or invocation.
+Later files often hold parts the speaker recorded separately, e.g. the ending. Treat them as one project.
 
 If the user wants karaoke or animated subtitles instead of a plain trim, use the
 `edit-reel` skill in this plugin. This skill is trim-only.
@@ -26,13 +26,15 @@ If the user wants karaoke or animated subtitles instead of a plain trim, use the
 
 ## Tools that ship with this skill
 
-In `${CLAUDE_SKILL_DIR}/scripts/`:
+In [`scripts/`](scripts/) next to this `SKILL.md`:
 - **`analyze.py`**: probe + silence + volume + Whisper transcript. Default mode
   analyses whole files; `--regions` mode re-transcribes exact windows for precise cuts.
 - **`render.py`**: renders a finished video from a cut-list JSON (splice +
   loudness-match + optional re-crop + fades + concat).
 
 All work goes in `./_trim_work/` in the current directory.
+Replace `<skill-dir>` in the commands with the absolute path to the folder containing this
+`SKILL.md`. On Windows, use `python` or `py -3` in place of `python3`.
 
 ## Read this first: the rotation gotcha
 
@@ -51,7 +53,7 @@ Consequences:
 ## Pipeline
 
 ### Step 1: Scope it with the user
-Before any work, confirm (one `AskUserQuestion` round):
+Before any work, confirm with the user in one round:
 1. **Output frame**: keep the original frame (default), or re-crop to 9:16 / 1:1 /
    16:9. First check the source's real aspect (Step 2) so you don't offer a crop
    that is a no-op.
@@ -64,7 +66,7 @@ Tell the user you will show a proposed cut list for approval before rendering.
 
 ### Step 2: Analyze
 ```
-python3 ${CLAUDE_SKILL_DIR}/scripts/analyze.py <video> [<video2> ...] --lang <lang>
+python3 "<skill-dir>/scripts/analyze.py" "<video>" [<video2> ...] --lang <lang>
 ```
 This writes `_trim_work/report.txt` (read it) and `<tag>.transcript.json` per file.
 The report gives: stored vs **display** size + rotation, fps, duration, the
@@ -108,7 +110,7 @@ You usually cannot hear the audio, so judge from signals:
 ### Step 6: Nail precise boundaries
 Full-file timestamps drift. For each chosen take, re-transcribe its window:
 ```
-python3 ${CLAUDE_SKILL_DIR}/scripts/analyze.py --regions "<video>@<start>-<end>" --lang <lang>
+python3 "<skill-dir>/scripts/analyze.py" --regions "<video>@<start>-<end>" --lang <lang>
 ```
 Use the printed word timings to set cuts: start ~0.12-0.18s before the first word,
 end ~0.12-0.18s after the last word. If a boundary is ambiguous (is that first blip
@@ -131,7 +133,7 @@ any take swaps or order changes) before rendering.
 
 ### Step 9: Render
 ```
-python3 ${CLAUDE_SKILL_DIR}/scripts/render.py _trim_work/cutlist.json
+python3 "<skill-dir>/scripts/render.py" _trim_work/cutlist.json
 ```
 It frame-accurately seeks each segment, loudness-matches, applies any crop or scale,
 adds gentle in/out fades, and concatenates into the `output` file.

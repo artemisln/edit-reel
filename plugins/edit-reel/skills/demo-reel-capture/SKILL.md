@@ -1,6 +1,6 @@
 ---
 name: demo-reel-capture
-description: Produce a short-form reel that demos a live web product. Claude drives Chrome with Playwright in macOS fullscreen and records the screen itself, so there is no extension overlay, no AI cursor, no Dock, no tabs and no address bar. Plans beats from the script first, records only those, pulls full-resolution assets out of the page, and assembles the screen footage with a talking head without breaking lip sync. Use when someone wants a product demo reel, a sponsored or brand video that shows a web app working, or clean screen footage of a website. Usage - /demo-reel-capture <product name or URL>
+description: Produce a short-form reel that demos a live web product. Drive Chrome with Playwright in macOS fullscreen and record the screen itself, so there is no extension overlay, no AI cursor, no Dock, no tabs and no address bar. Plan beats from the script first, record only those, pull full-resolution assets out of the page, and assemble the screen footage with a talking head without breaking lip sync. Use when someone wants a product demo reel, a sponsored or brand video that shows a web app working, or clean screen footage of a website.
 argument-hint: <product name or URL>
 ---
 
@@ -8,7 +8,7 @@ argument-hint: <product name or URL>
 
 Production pipeline for a reel where a web product has to be **shown working**, not described.
 
-**Input**: $ARGUMENTS
+**Input**: A product name or URL supplied in the request or invocation.
 
 This skill covers **capture and assembly**. Once you have a synced master, hand off to your caption,
 SFX and overlay pass (for example the `edit-reel` skill in this plugin).
@@ -21,11 +21,13 @@ SFX and overlay pass (for example the `edit-reel` skill in this plugin).
 - Python 3.9+ with Playwright: `pip3 install playwright` (the installed Chrome is used, so
   `playwright install chromium` is only needed if you switch the channel to bundled Chromium)
 - `ffmpeg` and `ffprobe` on PATH
-- The terminal app running Claude Code needs **Screen Recording** and **Accessibility** permission
+- The app running the capture needs **Screen Recording** and **Accessibility** permission
   (System Settings > Privacy & Security)
 - For assembly and word anchoring: `openai-whisper` (`pip3 install openai-whisper`)
 
-Bundled scripts live in `${CLAUDE_SKILL_DIR}/lib/`.
+Bundled scripts live in [`lib/`](lib/) next to this `SKILL.md`. Replace `<skill-dir>` in the
+commands with the absolute path to the folder containing this `SKILL.md`. If macOS capture isn't
+available, have the creator record the flow and use `playback-capture` with the recordings.
 
 ---
 
@@ -63,18 +65,17 @@ is a beat where the screen does not show what the voiceover claims.
 
 ---
 
-## Phase 1: Claude drives AND records, fullscreen
+## Phase 1: Drive and record the browser in fullscreen
 
-Do NOT use the Claude-in-Chrome extension for footage that will be published. It draws an outline
-around the page and a large glowing cursor, both deliberate "an AI is driving this" indicators with
-no off switch, and they look wrong in a published reel.
+For footage that will be published, avoid browser extensions that draw an outline or a cursor
+overlay on the page.
 
 Instead, drive Chrome with Playwright and record it yourself. No extension means no overlay, and
 fullscreen means no Dock, no macOS menu bar, no tabs and no address bar.
 
 ```bash
-cp ${CLAUDE_SKILL_DIR}/lib/beats_example.py ./<product>_beats.py     # edit the beats
-python3 ${CLAUDE_SKILL_DIR}/lib/capture.py ./<product>_beats.py
+cp "<skill-dir>/lib/beats_example.py" "./<product>_beats.py"     # edit the beats
+python3 "<skill-dir>/lib/capture.py" "./<product>_beats.py"
 ```
 
 Output lands in `./demo_captures/<NAME>.mp4` (override with `REEL_CAPTURE_DIR`), already cropped to
