@@ -39,7 +39,7 @@ codex plugin add edit-reel@artemis-codes
 
 In the desktop app, you can also install **edit-reel** from the **Artemis Codes** source in
 Plugins after adding the marketplace. Start a new session and pick a skill with `/skills` in the
-CLI or by typing `$` in the composer. For example: `$edit-reel "raw.MOV" --lang en`.
+CLI or by typing `$` in the composer. For example: `$edit-reel:edit-reel "raw.MOV" --lang en`.
 
 Run Codex locally where it can access your footage and the dependencies below. `demo-reel-capture`
 requires macOS for automated screen recording; on other platforms, record the screen yourself and
@@ -76,7 +76,7 @@ Skills with extra needs list them at the top of their own `SKILL.md` (for exampl
 | **shot-list** | Turns an approved script or a reference video into a shot list you can film without making a single decision on set. | `/shot-list script.md` |
 
 In Claude Code, plugin commands are prefixed: `/edit-reel:trim-raw-video`, and so on. In Codex,
-select the corresponding skill with `$` (for example, `$trim-raw-video`) and pass the same inputs.
+select the corresponding skill with `$` (for example, `$edit-reel:trim-raw-video`) and pass the same inputs.
 
 ### edit-reel options
 

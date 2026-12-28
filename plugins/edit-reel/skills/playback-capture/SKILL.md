@@ -1,6 +1,6 @@
 ---
 name: playback-capture
-description: Build one continuous playback video from raw screen recordings, so the creator plays it fullscreen and films their screen in a single phone take instead of start-stopping through a live product demo. Black head and tail act as sync markers, every beat is padded so a long voiceover still has screen under it, and a beatmap gives exact timestamps for the edit. Use when someone wants to film their screen with a phone, record a "phone pointed at laptop" demo, or turn screen recordings into footage for a reel. Usage - /playback-capture <folder-of-screen-recordings> [approved-script.md]
+description: Build one continuous playback video from raw screen recordings, so the creator plays it fullscreen and films their screen in a single phone take instead of start-stopping through a live product demo. Black head and tail act as sync markers, every beat is padded so a long voiceover still has screen under it, and a beatmap gives exact timestamps for the edit. Use when someone wants to film their screen with a phone, record a "phone pointed at laptop" demo, or turn screen recordings into footage for a reel.
 argument-hint: <folder-of-screen-recordings> [approved-script.md]
 ---
 

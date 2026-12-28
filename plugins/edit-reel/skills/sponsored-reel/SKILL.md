@@ -1,6 +1,6 @@
 ---
 name: sponsored-reel
-description: Edit a paid sponsored or brand-deal reel to a client-ready standard. Recuts the picture without touching the voiceover, burns pill captions with a glowing hook title, picks clips by measurement, and mixes SFX at measured levels. Optional bilingual captions (native-language line with English underneath). Use for sponsored posts, UGC deliverables, brand collabs, client revisions or timestamped client notes. Usage - /sponsored-reel <path-to-cut-or-raw-video>
+description: Edit a paid sponsored or brand-deal reel to a client-ready standard. Recuts the picture without touching the voiceover, burns pill captions with a glowing hook title, picks clips by measurement, and mixes SFX at measured levels. Optional bilingual captions (native-language line with English underneath). Use for sponsored posts, UGC deliverables, brand collabs, client revisions or timestamped client notes.
 argument-hint: <path-to-video.mp4> [--greek] [--bilingual] [--vo <voiceover.mp3>]
 ---
 

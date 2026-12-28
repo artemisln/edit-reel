@@ -1,6 +1,6 @@
 ---
 name: shot-list
-description: Turn an approved script (or a reference video) into a shot list the creator can film without making a single decision on set. Every setting chosen, every line of text written out, every beat given a "must be visibly true" check, recording order separated from video order. Use when planning a shoot, a product demo, a sponsored reel or a screen recording, or when asked for a shot list, takes, or filming plan. Usage - /shot-list <path-to-script.md or video.mp4> [product url]
+description: Turn an approved script (or a reference video) into a shot list the creator can film without making a single decision on set. Every setting chosen, every line of text written out, every beat given a "must be visibly true" check, recording order separated from video order. Use when planning a shoot, a product demo, a sponsored reel or a screen recording, or when asked for a shot list, takes, or filming plan.
 argument-hint: <path-to-script.md | path-to-video.mp4> [product-url]
 ---
 
