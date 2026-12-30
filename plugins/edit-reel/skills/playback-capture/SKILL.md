@@ -1,6 +1,6 @@
 ---
 name: playback-capture
-description: Build one continuous playback video from raw screen recordings, so the creator plays it fullscreen and films their screen in a single phone take instead of start-stopping through a live product demo. Black head and tail act as sync markers, every beat is padded so a long voiceover still has screen under it, and a beatmap gives exact timestamps for the edit. Use when someone wants to film their screen with a phone, record a "phone pointed at laptop" demo, or turn screen recordings into footage for a reel. Usage - /playback-capture <folder-of-screen-recordings> [approved-script.md]
+description: Build one continuous playback video from raw screen recordings, so the creator plays it fullscreen and films their screen in a single phone take instead of start-stopping through a live product demo. Black head and tail act as sync markers, every beat is padded so a long voiceover still has screen under it, and a beatmap gives exact timestamps for the edit. Use when someone wants to film their screen with a phone, record a "phone pointed at laptop" demo, or turn screen recordings into footage for a reel.
 argument-hint: <folder-of-screen-recordings> [approved-script.md]
 ---
 
@@ -9,7 +9,7 @@ argument-hint: <folder-of-screen-recordings> [approved-script.md]
 You are turning raw screen recordings into **one video the creator plays fullscreen and films in a
 single take**. This replaces driving a live product on camera.
 
-**Input**: $ARGUMENTS
+**Input**: A folder of screen recordings and an optional approved script from the request or invocation.
 
 ## Requirements
 
@@ -17,7 +17,10 @@ single take**. This replaces driving a live product on camera.
 - Python 3.9+ with `numpy` and `Pillow` (`pip3 install numpy pillow`), used by `find_offset.py`
 - A phone and a tripod for the filmed take
 
-Bundled scripts live in `${CLAUDE_SKILL_DIR}/lib/`.
+Skill folder: `${CLAUDE_SKILL_DIR}`. If that shows a variable name instead of a path, use the folder that
+contains this `SKILL.md`.
+Bundled scripts live in its [`lib/`](lib/). Replace `<skill-dir>` in the commands with the skill
+folder. On Windows, use `python` or `py -3` in place of `python3`.
 
 ---
 
@@ -30,8 +33,7 @@ screen does not show what the voiceover claims.
 With a playback video the product work is already done and verified. The creator films a screen for
 about 35 seconds, once. The edit gets clean beats at known timestamps instead of a haystack.
 
-It also sidesteps bot protection. Some sites hard-block scripted browsers, so Claude cannot drive
-them, but Claude can still assemble footage of them from ordinary screen recordings.
+It also works with ordinary screen recordings when a site doesn't support scripted browsers.
 
 ---
 
@@ -65,11 +67,11 @@ short pickup recording rather than papering over it.
 
 ## Phase 2: build the playback video
 
-Write a beat config (copy `${CLAUDE_SKILL_DIR}/lib/beats_example.json` into the recordings folder and
+Write a beat config (copy [`lib/beats_example.json`](lib/beats_example.json) into the recordings folder and
 edit it), then run:
 
 ```
-python3 ${CLAUDE_SKILL_DIR}/lib/build_playback.py <folder>/beats.json
+python3 "<skill-dir>/lib/build_playback.py" "<folder>/beats.json"
 ```
 
 Beat durations: take the expected voiceover length for that line and add roughly half again. A 3
@@ -97,7 +99,7 @@ Do not hunt for it frame by frame. Measure the screen band only, so the lit room
 average, and find the dark stretches:
 
 ```
-python3 ${CLAUDE_SKILL_DIR}/lib/find_offset.py <filmed.mov> <beatmap.json> "crop=2160:1300:0:1100"
+python3 "<skill-dir>/lib/find_offset.py" "<filmed.mov>" "<beatmap.json>" "crop=2160:1300:0:1100"
 ```
 
 The crop is the laptop-screen band in the filmed frame (adjust per framing; omit it to measure the

@@ -122,7 +122,7 @@ def sfx_gain(path, start, length, target_db):
     """dB of gain needed to bring this slice to target_db mean."""
     out = subprocess.run(
         ["ffmpeg", "-hide_banner", "-nostats", "-ss", str(start), "-t", str(length),
-         "-i", path, "-af", "volumedetect", "-f", "null", "/dev/null"],
+         "-i", path, "-af", "volumedetect", "-f", "null", "-"],
         capture_output=True, text=True).stderr
     m = re.search(r"mean_volume: (-?[\d.]+)", out)
     return target_db - float(m.group(1)) if m else 0.0

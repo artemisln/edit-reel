@@ -1,0 +1,20 @@
+{
+  "name": "artemis-codes",
+  "interface": {
+    "displayName": "Artemis Codes"
+  },
+  "plugins": [
+    {
+      "name": "edit-reel",
+      "source": {
+        "source": "local",
+        "path": "./plugins/edit-reel"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
