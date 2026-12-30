@@ -32,7 +32,10 @@ Concretely: build a new video-only track, then `-map 0:v -map 1:a` from the orig
 ## Pipeline
 
 All scripts take the project folder (the video's folder) as their first argument and read and write `work/` and `edited/` inside it.
-Copy [`lib/`](lib/) from next to this `SKILL.md` into the project before customizing the scripts.
+Skill folder: `${CLAUDE_SKILL_DIR}`. If that shows a variable name instead of a path, use the folder that
+contains this `SKILL.md`.
+
+Copy [`lib/`](lib/) from the skill folder into the project before customizing the scripts.
 Run the examples from the project folder, and use `python` or `py -3` in place of `python3` on Windows.
 For a bilingual edit that needs SFX, copy the shared pack to the project's `audios/` folder if the
 project doesn't already have one, so the copied renderer can find it.

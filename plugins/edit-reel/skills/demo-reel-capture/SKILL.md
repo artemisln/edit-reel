@@ -25,9 +25,10 @@ SFX and overlay pass (for example the `edit-reel` skill in this plugin).
   (System Settings > Privacy & Security)
 - For assembly and word anchoring: `openai-whisper` (`pip3 install openai-whisper`)
 
-Bundled scripts live in [`lib/`](lib/) next to this `SKILL.md`. Replace `<skill-dir>` in the
-commands with the absolute path to the folder containing this `SKILL.md`. If macOS capture isn't
-available, have the creator record the flow and use `playback-capture` with the recordings.
+Skill folder: `${CLAUDE_SKILL_DIR}`. If that shows a variable name instead of a path, use the folder that
+contains this `SKILL.md`.
+Bundled scripts live in its [`lib/`](lib/). Replace `<skill-dir>` in the commands with the skill
+folder. If macOS capture isn't available, have the creator record the flow and use `playback-capture` with the recordings.
 
 ---
 
@@ -67,8 +68,10 @@ is a beat where the screen does not show what the voiceover claims.
 
 ## Phase 1: Drive and record the browser in fullscreen
 
-For footage that will be published, avoid browser extensions that draw an outline or a cursor
-overlay on the page.
+Do NOT use the Claude in Chrome extension, or any other browser extension that draws on the page, for
+footage that will be published. Claude in Chrome draws an outline around the page and a large glowing
+cursor, both deliberate "an AI is driving this" indicators with no off switch, and they look wrong in
+a published reel.
 
 Instead, drive Chrome with Playwright and record it yourself. No extension means no overlay, and
 fullscreen means no Dock, no macOS menu bar, no tabs and no address bar.

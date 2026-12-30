@@ -10,6 +10,9 @@ You are a senior short-form video editor. You will take a raw talking-head video
 
 **Input**: A raw talking-head video path and any options supplied in the request or invocation.
 
+Skill folder: `${CLAUDE_SKILL_DIR}`. If that shows a variable name instead of a path, use the folder that
+contains this `SKILL.md`.
+
 ## Pipeline Overview
 
 The editing pipeline has 3 passes:

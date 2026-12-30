@@ -17,9 +17,10 @@ single take**. This replaces driving a live product on camera.
 - Python 3.9+ with `numpy` and `Pillow` (`pip3 install numpy pillow`), used by `find_offset.py`
 - A phone and a tripod for the filmed take
 
-Bundled scripts live in [`lib/`](lib/) next to this `SKILL.md`. Replace `<skill-dir>` in the
-commands with the absolute path to the folder containing this `SKILL.md`. On Windows, use
-`python` or `py -3` in place of `python3`.
+Skill folder: `${CLAUDE_SKILL_DIR}`. If that shows a variable name instead of a path, use the folder that
+contains this `SKILL.md`.
+Bundled scripts live in its [`lib/`](lib/). Replace `<skill-dir>` in the commands with the skill
+folder. On Windows, use `python` or `py -3` in place of `python3`.
 
 ---
 

@@ -26,15 +26,17 @@ If the user wants karaoke or animated subtitles instead of a plain trim, use the
 
 ## Tools that ship with this skill
 
-In [`scripts/`](scripts/) next to this `SKILL.md`:
+Skill folder: `${CLAUDE_SKILL_DIR}`. If that shows a variable name instead of a path, use the folder that
+contains this `SKILL.md`.
+
+In its [`scripts/`](scripts/):
 - **`analyze.py`**: probe + silence + volume + Whisper transcript. Default mode
   analyses whole files; `--regions` mode re-transcribes exact windows for precise cuts.
 - **`render.py`**: renders a finished video from a cut-list JSON (splice +
   loudness-match + optional re-crop + fades + concat).
 
 All work goes in `./_trim_work/` in the current directory.
-Replace `<skill-dir>` in the commands with the absolute path to the folder containing this
-`SKILL.md`. On Windows, use `python` or `py -3` in place of `python3`.
+Replace `<skill-dir>` in the commands with the skill folder. On Windows, use `python` or `py -3` in place of `python3`.
 
 ## Read this first: the rotation gotcha
 
@@ -53,7 +55,7 @@ Consequences:
 ## Pipeline
 
 ### Step 1: Scope it with the user
-Before any work, confirm with the user in one round:
+Before any work, confirm with the user in one round (with `AskUserQuestion` where it exists):
 1. **Output frame**: keep the original frame (default), or re-crop to 9:16 / 1:1 /
    16:9. First check the source's real aspect (Step 2) so you don't offer a crop
    that is a no-op.

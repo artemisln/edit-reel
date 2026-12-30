@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "edit-reel",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Short-form video toolkit: edit raw talking-head footage into reels with word-by-word subtitles in any language, trim retakes, capture web demos, build playback videos and plan shoots.",
   "author": {
     "name": "Artemis Leonardou",
